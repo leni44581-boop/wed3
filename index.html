@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#512027">
+<title>Елена и Алексей — приглашение на свадьбу</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="home" class="view invitation">
+  <header class="hero">
+    <p class="eyebrow">С РАДОСТЬЮ ПРИГЛАШАЕМ ВАС</p>
+    <p class="hero-intro" data-s="text">С радостью приглашаем вас разделить с нами самый счастливый день!</p>
+    <figure class="medallion"><img id="photo" alt="Фото Елены и Алексея"></figure>
+    <h1 class="wedding-title">Мы женимся!</h1>
+    <p class="names"><span data-s="bride">Елена</span><i>&</i><span data-s="groom">Алексей</span></p>
+    <p class="hero-date" id="heroDate">24 июля 2027 года</p>
+    <span class="ornament" aria-hidden="true">✦</span>
+  </header>
+
+  <section class="section details" aria-labelledby="detailsTitle">
+    <p class="section-kicker">СОХРАНИТЕ ЭТУ ДАТУ</p>
+    <h2 id="detailsTitle">Детали нашего дня</h2>
+    <div class="detail-grid">
+      <article class="detail-card date-highlight">
+        <span class="detail-icon" aria-hidden="true">✧</span>
+        <p class="detail-label">Дата</p>
+        <p class="detail-value" id="detailDate">24 июля, суббота</p>
+      </article>
+      <article class="detail-card time-highlight">
+        <span class="detail-icon" aria-hidden="true">◷</span>
+        <p class="detail-label">Начало росписи</p>
+        <p class="detail-value" id="ceremonyTime">12:00</p>
+      </article>
+    </div>
+
+    <article class="location-card registry">
+      <p class="section-kicker">ПЕРВАЯ ВСТРЕЧА В ЭТОТ ДЕНЬ</p>
+      <h3>ЗАГС</h3>
+      <img class="registry-photo" src="uploads/registry.png" alt="Здание ЗАГСа в Белгороде" loading="lazy">
+      <p class="location-address" id="registryAddress">Адрес ЗАГСа будет добавлен</p>
+      <a class="text-link" id="registryMap" target="_blank" rel="noopener">Как добраться <span>↗</span></a>
+    </article>
+
+    <div class="between-note">
+      <span class="rule"></span><span>А ЗАТЕМ — ПРАЗДНИК</span><span class="rule"></span>
+    </div>
+
+    <article class="location-card venue">
+      <p class="section-kicker">БУДЕМ РАДЫ ВИДЕТЬ ВАС</p>
+      <h3 id="venueName">Замок Ютарк</h3>
+      <img class="venue-photo" src="uploads/castle.jpg" alt="Замок Ютарк — место свадебного банкета" loading="lazy">
+      <p class="venue-time">Начало встречи — <span id="venueTime">15:00</span></p>
+      <p class="location-description">Если у вас не получится приехать на регистрацию в ЗАГС, будем рады встретиться с вами здесь в 15:00 и продолжить праздник вместе.</p>
+      <p class="location-address" id="venueAddress">Адрес площадки будет добавлен</p>
+      <a class="map-button" id="venueMap" target="_blank" rel="noopener"><span aria-hidden="true">⌖</span> Как добраться</a>
+    </article>
+  </section>
+
+  <section class="section dress-section" aria-labelledby="dressTitle">
+    <p class="section-kicker">НЕБОЛЬШАЯ ПРОСЬБА</p>
+    <h2 id="dressTitle">Дресс-код</h2>
+    <p class="dress-copy">Для нас самое главное — ваше присутствие! Но мы будем очень признательны, если вы поддержите цветовую гамму спокойных природных оттенков.</p>
+    <figure class="dress-poster">
+      <img src="uploads/dress-code.png" alt="Примеры образов и цветовая палитра для гостей" loading="lazy">
+    </figure>
+    <p class="dress-footnote">Тёмно-зелёный цвет оставим для образа жениха.</p>
+  </section>
+
+  <section class="section final-section">
+    <span class="ornament" aria-hidden="true">✦</span>
+    <h2>Будем ждать вас!</h2>
+    <p class="final-copy">А пока предлагаем заглянуть в наши небольшие свадебные разделы.</p>
+    <nav class="doors" aria-label="Свадебные разделы">
+      <a href="#wishlist" class="door">
+        <span class="door-icon" aria-hidden="true">♡</span>
+        <b>Наш вишлист</b>
+        <span>Посмотреть пожелания</span>
+      </a>
+      <a href="#drinks" class="door">
+        <span class="door-icon" aria-hidden="true">⌁</span>
+        <b>Выбрать напитки</b>
+        <span>Рассказать о предпочтениях</span>
+      </a>
+    </nav>
+    <p class="signature">С любовью, <span>Елена и Алексей</span></p>
+  </section>
+</main>
+
+<main id="wishlist" class="view subview" hidden>
+  <a class="back" href="#">← Вернуться к приглашению</a>
+  <h2>Наш вишлист</h2>
+  <p class="lead">Забронируйте подарок, чтобы его не выбрал кто-то ещё. Свою бронь можно отменить с того же телефона.</p>
+  <div id="gifts" class="gifts"></div>
+</main>
+
+<main id="drinks" class="view subview" hidden>
+  <a class="back" href="#">← Вернуться к приглашению</a>
+  <h2>Чему бы вы отдали предпочтение?</h2>
+  <p class="lead">Чему бы вы отдали предпочтение?</p>
+  <p class="drink-hint">Можно выбрать до трёх напитков. Если вы не пьёте алкоголь, выберите только «Воздержусь от спиртного».</p>
+  <form id="drinkForm">
+    <div id="drinkList" class="chips"></div>
+    <label class="field">Ваше имя<input id="drinkName" maxlength="60" required autocomplete="name"></label>
+    <button class="btn">Отправить ответ</button>
+    <p id="drinkDone" class="done" role="status"></p>
+  </form>
+</main>
+
+<dialog id="reserveDialog">
+  <form method="dialog" id="reserveForm">
+    <h3 id="reserveTitle"></h3>
+    <label class="field">Ваше имя и фамилия<input id="reserveName" maxlength="60" required autocomplete="name"></label>
+    <p class="hint">Имя увидят только молодожёны.</p>
+    <button class="btn" value="ok">Забронировать</button>
+    <button class="link" value="cancel" formnovalidate>Не сейчас</button>
+  </form>
+</dialog>
+<div id="toast" role="alert"></div>
+<div id="ribbon" class="fx" aria-hidden="true"><i class="l"></i><i class="r"></i>
+  <svg viewBox="0 0 200 160"><path d="M100 70C70 20 15 25 28 62c10 28 50 18 72 8zM100 70c30-50 85-45 72-8-10 28-50 18-72 8z"/><path d="M96 74L62 148l18-9 10 17 14-78zM104 74l34 74-18-9-10 17-14-78z"/><circle cx="100" cy="70" r="13"/></svg>
+</div>
+<div id="wine" class="fx" aria-hidden="true"><div class="liquid"></div></div>
+<script src="app.js"></script>
+</body>
+</html>

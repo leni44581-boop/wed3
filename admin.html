@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Панель молодожёнов</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .view{max-width:720px;text-align:left;padding-top:24px}
+  section{margin-top:40px}
+  h2{font:600 1.8rem var(--serif);margin:0 0 14px}
+  .row{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .row .grow{flex:1;min-width:160px}
+  .row img{width:56px;height:56px;object-fit:cover;border-radius:4px}
+  .count{font-size:1.6rem;font-weight:600;min-width:2ch;text-align:right}
+  .bar{height:6px;background:var(--clay);border-radius:3px;margin-top:2px}
+  label{display:block;margin-bottom:12px}
+  input:not([type=file]),textarea{display:block;width:100%;font:500 1.15rem var(--serif);color:var(--ink);padding:8px 10px;border:1px solid var(--linen);border-radius:6px;background:var(--paper-light)}
+  input[type=file]{display:block;max-width:100%;font-size:1rem}
+  .inline{display:flex;gap:10px;margin-top:14px}.inline input{flex:1}
+  small{color:var(--soft);font-size:1rem}
+  summary{cursor:pointer;font-weight:600;margin:10px 0}
+  .photo-tools{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:8px 0 16px}
+  .photo-tools img{width:120px;height:120px;object-fit:cover;border-radius:8px;border:1px solid var(--linen)}
+  #answers{max-height:420px;overflow:auto}
+</style>
+</head>
+<body>
+<main class="view">
+  <h2>Панель молодожёнов</h2>
+
+  <form id="login" hidden>
+    <label id="setupKeyWrap" hidden><span>Одноразовый ключ настройки</span><input type="password" id="setupKey" autocomplete="off"></label>
+    <label><span id="loginLabel">Пароль</span><input type="password" id="password" required autocomplete="current-password"></label>
+    <button class="btn">Войти</button>
+  </form>
+
+  <div id="panel" hidden>
+    <a href="./" target="_blank">Открыть сайт для гостей</a> · <button class="link" id="refresh">Обновить данные</button> <button class="link" id="logout">Выйти</button>
+
+    <section>
+      <h2>Напитки</h2>
+      <p id="total"></p>
+      <div id="counts"></div>
+      <form class="inline" id="drinkAdd"><input name="name" placeholder="Новый напиток" required maxlength="60" aria-label="Новый напиток"><button class="btn">Добавить</button></form>
+      <div class="inline"><button type="button" class="btn" id="exportAnswers">Скачать ответы гостей (CSV)</button></div>
+      <details><summary>Кто что выбрал</summary><div id="answers"></div></details>
+    </section>
+
+    <section>
+      <h2>Подарки</h2>
+      <label><input type="checkbox" id="names" style="display:inline;width:auto"> Показывать, кто забронировал (иначе останется сюрприз)</label>
+      <div id="giftRows"></div>
+      <form id="giftForm">
+        <h3 id="giftHead" style="margin:24px 0 12px">Добавить подарок</h3>
+        <input type="hidden" name="id">
+        <label>Название<input name="title" required maxlength="120"></label>
+        <label>Описание<input name="note" maxlength="300"></label>
+        <label>Примерная стоимость<input name="price" maxlength="60" placeholder="Например, 3 000–4 000 ₽"></label>
+        <label>Ссылка на магазин<input name="link" type="url" placeholder="https://"></label>
+        <label>Фото<input type="file" name="photo" accept="image/*"></label>
+        <div class="photo-tools"><img id="giftPreview" alt="Текущее фото подарка" hidden><label id="giftRemoveWrap" hidden><input type="checkbox" name="remove_photo" value="1" style="display:inline;width:auto"> Удалить текущее фото</label></div>
+        <button class="btn">Сохранить подарок</button> <button type="reset" class="link">Очистить</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Приглашение</h2>
+      <form id="settings">
+        <label>Имя невесты<input name="bride" maxlength="40"></label>
+        <label>Имя жениха<input name="groom" maxlength="40"></label>
+        <label>Дата свадьбы<input name="date" type="date"></label>
+        <label>Время росписи в ЗАГСе<input name="ceremony_time" type="time"></label>
+        <label>Адрес ЗАГСа<input name="registry_address" maxlength="200" value="ул. Попова, 14, Белгород, Белгородская область, 308009" placeholder="Город, улица, дом"></label>
+        <label>Название места празднования<input name="venue_name" maxlength="120"></label>
+        <label>Время встречи на площадке<input name="venue_time" type="time"></label>
+        <label>Адрес места празднования<input name="venue_address" maxlength="200" value="Замок Ютарк, ул. Песчаная, 33, Белгород" placeholder="Город, улица, дом"></label>
+        <label>Текст приглашения<textarea name="text" rows="3" maxlength="600"></textarea></label>
+        <label>Подпись у карточки «Деньги»<textarea name="money" rows="3" maxlength="600"></textarea></label>
+        <label>Ваше фото <small>(лучше вертикальное, лица ближе к центру)</small><input type="file" name="photo" accept="image/*"></label>
+        <div class="photo-tools"><img id="couplePreview" alt="Текущее фото пары" hidden><label id="coupleRemoveWrap" hidden><input type="checkbox" name="remove_photo" value="1" style="display:inline;width:auto"> Удалить текущее фото</label></div>
+        <button class="btn">Сохранить приглашение</button>
+      </form>
+    </section>
+  </div>
+</main>
+<div id="toast" role="alert"></div>
+<script src="admin.js"></script>
+</body>
+</html>
