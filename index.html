@@ -23,7 +23,7 @@
 .gallery-item:hover{transform:scale(1.05);box-shadow:0 8px 24px rgba(81,32,39,.25)}
 .gallery-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
 .gallery-item:hover img{transform:scale(1.08)}
-.gallery-item::after{content:"лупа";position:absolute;bottom:8px;right:8px;font-size:1.2rem;opacity:0;transition:opacity .3s;background:rgba(255,255,255,.7);border-radius:50%;width:32px;height:32px;display:grid;place-items:center}
+.gallery-item::after{content:"🔍";position:absolute;bottom:8px;right:8px;font-size:1.2rem;opacity:0;transition:opacity .3s;background:rgba(255,255,255,.7);border-radius:50%;width:32px;height:32px;display:grid;place-items:center}
 .gallery-item:hover::after{opacity:1}
 
 .lightbox{display:none;position:fixed;inset:0;z-index:1000;background:rgba(30,42,32,.95);justify-content:center;align-items:center}
@@ -92,7 +92,7 @@
     <article class="location-card registry">
       <p class="section-kicker">ПЕРВАЯ ВСТРЕЧА В ЭТОТ ДЕНЬ</p>
       <h3>ЗАГС</h3>
-      <img class="registry-photo" src="uploads/registry.png" alt="Здание ЗАГСа в Белгороде" loading="lazy">
+      <img class="registry-photo" src="registry.png" alt="Здание ЗАГСа в Белгороде" loading="lazy">
       <p class="location-address" id="registryAddress">Адрес ЗАГСа будет добавлен</p>
       <a class="text-link" id="registryMap" target="_blank" rel="noopener">Как добраться <span>↗</span></a>
     </article>
@@ -104,7 +104,7 @@
     <article class="location-card venue">
       <p class="section-kicker">БУДЕМ РАДЫ ВИДЕТЬ ВАС</p>
       <h3 id="venueName">Замок Ютарк</h3>
-      <img class="venue-photo" src="uploads/castle.jpg" alt="Замок Ютарк — место свадебного банкета" loading="lazy">
+      <img class="venue-photo" src="castle.jpg" alt="Замок Ютарк — место свадебного банкета" loading="lazy">
       <p class="venue-time">Начало встречи — <span id="venueTime">15:00</span></p>
       <p class="location-description">Если у вас не получится приехать на регистрацию в ЗАГС, будем рады встретиться с вами здесь в 15:00 и продолжить праздник вместе.</p>
       <p class="location-address" id="venueAddress">Адрес площадки будет добавлен</p>
@@ -120,31 +120,31 @@
 
     <div class="gallery" id="gallery">
       <div class="gallery-item" data-index="0">
-        <img src="uploads/couple.jpg" alt="Фото молодожёнов" loading="lazy">
+        <img src="couple.jpg" alt="Фото молодожёнов" loading="lazy">
       </div>
       <div class="gallery-item" data-index="1">
-        <img src="uploads/castle.jpg" alt="Замок Ютарк" loading="lazy">
+        <img src="castle.jpg" alt="Замок Ютарк" loading="lazy">
       </div>
       <div class="gallery-item" data-index="2">
-        <img src="uploads/registry.png" alt="Здание ЗАГСа" loading="lazy">
+        <img src="registry.png" alt="Здание ЗАГСа" loading="lazy">
       </div>
       <div class="gallery-item" data-index="3">
-        <img src="uploads/dress-code.png" alt="Дресс-код" loading="lazy">
+        <img src="dress-code.png" alt="Дресс-код" loading="lazy">
       </div>
     </div>
 
     <div class="media-players">
       <div class="media-player">
         <h3>Видеоприглашение</h3>
-        <video id="weddingVideo" controls preload="metadata" poster="uploads/couple.jpg">
-          <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+        <video id="weddingVideo" controls preload="metadata" poster="couple.jpg">
+          <source src="video.mp4" type="video/mp4">
           Ваш браузер не поддерживает воспроизведение видео.
         </video>
       </div>
       <div class="media-player">
         <h3>Фоновая музыка</h3>
         <audio id="weddingAudio" controls preload="metadata">
-          <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+          <source src="audio.mp3" type="audio/mpeg">
           Ваш браузер не поддерживает воспроизведение аудио.
         </audio>
       </div>
@@ -172,7 +172,7 @@
     <h2 id="dressTitle">Дресс-код</h2>
     <p class="dress-copy">Для нас самое главное — ваше присутствие! Но мы будем очень признательны, если вы поддержите цветовую гамму спокойных природных оттенков.</p>
     <figure class="dress-poster">
-      <img src="uploads/dress-code.png" alt="Примеры образов и цветовая палитра для гостей" loading="lazy">
+      <img src="dress-code.png" alt="Примеры образов и цветовая палитра для гостей" loading="lazy">
     </figure>
     <p class="dress-footnote">Тёмно-зелёный цвет оставим для образа жениха.</p>
   </section>
