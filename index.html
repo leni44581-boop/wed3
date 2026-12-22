@@ -10,6 +10,56 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+
+<style>
+/* ===== МОДУЛЬ МЕДИАКОНТЕНТА (Вариант 19) ===== */
+.media-section{padding:48px 0;border-top:1px solid var(--line)}
+.media-section .section-kicker{font:500 .78rem/1.4 var(--serif);letter-spacing:.2em;color:var(--port);text-align:center}
+.media-section h2{font:400 clamp(2.8rem,9vw,4.2rem)/1.1 var(--script);color:var(--port);margin:8px 0 16px;text-align:center}
+.media-intro{max-width:34rem;margin:0 auto 28px;color:var(--soft);font-size:1.2rem;text-align:center}
+
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;max-width:760px;margin:0 auto}
+.gallery-item{position:relative;aspect-ratio:1;overflow:hidden;border:1px solid var(--line);cursor:pointer;transition:transform .3s,box-shadow .3s;background:var(--paper-light)}
+.gallery-item:hover{transform:scale(1.05);box-shadow:0 8px 24px rgba(81,32,39,.25)}
+.gallery-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.gallery-item:hover img{transform:scale(1.08)}
+.gallery-item::after{content:"лупа";position:absolute;bottom:8px;right:8px;font-size:1.2rem;opacity:0;transition:opacity .3s;background:rgba(255,255,255,.7);border-radius:50%;width:32px;height:32px;display:grid;place-items:center}
+.gallery-item:hover::after{opacity:1}
+
+.lightbox{display:none;position:fixed;inset:0;z-index:1000;background:rgba(30,42,32,.95);justify-content:center;align-items:center}
+.lightbox.active{display:flex}
+.lightbox-content{position:relative;max-width:90vw;max-height:90vh;display:flex;justify-content:center;align-items:center}
+.lightbox-img{max-width:100%;max-height:85vh;object-fit:contain;border:2px solid var(--linen);transition:transform .3s}
+.lightbox-close{position:absolute;top:-44px;right:0;background:none;border:none;color:var(--linen);font-size:2.2rem;cursor:pointer;line-height:1}
+.lightbox-close:hover{color:#fff}
+.lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(213,196,161,.3);border:1px solid var(--linen);color:var(--linen);width:48px;height:48px;border-radius:50%;cursor:pointer;font-size:1.5rem;transition:background .3s;display:grid;place-items:center}
+.lightbox-nav:hover{background:rgba(213,196,161,.6);color:var(--forest)}
+.lightbox-prev{left:-64px}
+.lightbox-next{right:-64px}
+.lightbox-zoom{position:absolute;bottom:-48px;left:50%;transform:translateX(-50%);display:flex;gap:12px}
+.lightbox-zoom button{background:rgba(213,196,161,.3);border:1px solid var(--linen);color:var(--linen);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.2rem;transition:background .3s}
+.lightbox-zoom button:hover{background:rgba(213,196,161,.6);color:var(--forest)}
+.lightbox-counter{position:absolute;bottom:-48px;right:0;color:var(--linen);font-size:1rem}
+
+.media-players{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:760px;margin:40px auto 0}
+.media-player{padding:20px;background:var(--paper-light);border:1px solid var(--line)}
+.media-player h3{font:500 1.5rem var(--serif);color:var(--wood);margin-bottom:12px;text-align:center}
+.media-player video,.media-player audio{width:100%;display:block}
+.media-player video{max-height:300px;object-fit:cover;background:#000}
+
+@media(max-width:560px){
+  .gallery{grid-template-columns:repeat(2,1fr);gap:10px}
+  .media-players{grid-template-columns:1fr}
+  .lightbox-prev{left:10px}
+  .lightbox-next{right:10px}
+  .lightbox-close{top:10px;right:10px}
+  .lightbox-zoom{bottom:-44px}
+  .lightbox-counter{bottom:-44px}
+}
+@media(prefers-reduced-motion:reduce){
+  .gallery-item,.gallery-item img{transition:none}
+}
+</style>
 </head>
 <body>
 <main id="home" class="view invitation">
@@ -61,6 +111,61 @@
       <a class="map-button" id="venueMap" target="_blank" rel="noopener"><span aria-hidden="true">⌖</span> Как добраться</a>
     </article>
   </section>
+
+  <!-- ===== МОДУЛЬ РАБОТЫ С МЕДИАКОНТЕНТОМ (Вариант 19) ===== -->
+  <section class="section media-section" aria-labelledby="mediaTitle">
+    <p class="section-kicker">НАШИ МОМЕНТЫ</p>
+    <h2 id="mediaTitle">Фотогалерея</h2>
+    <p class="media-intro">Нажмите на изображение, чтобы открыть его в полноэкранном режиме. Используйте кнопки навигации и масштабирования.</p>
+
+    <div class="gallery" id="gallery">
+      <div class="gallery-item" data-index="0">
+        <img src="uploads/couple.jpg" alt="Фото молодожёнов" loading="lazy">
+      </div>
+      <div class="gallery-item" data-index="1">
+        <img src="uploads/castle.jpg" alt="Замок Ютарк" loading="lazy">
+      </div>
+      <div class="gallery-item" data-index="2">
+        <img src="uploads/registry.png" alt="Здание ЗАГСа" loading="lazy">
+      </div>
+      <div class="gallery-item" data-index="3">
+        <img src="uploads/dress-code.png" alt="Дресс-код" loading="lazy">
+      </div>
+    </div>
+
+    <div class="media-players">
+      <div class="media-player">
+        <h3>Видеоприглашение</h3>
+        <video id="weddingVideo" controls preload="metadata" poster="uploads/couple.jpg">
+          <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+          Ваш браузер не поддерживает воспроизведение видео.
+        </video>
+      </div>
+      <div class="media-player">
+        <h3>Фоновая музыка</h3>
+        <audio id="weddingAudio" controls preload="metadata">
+          <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+          Ваш браузер не поддерживает воспроизведение аудио.
+        </audio>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox (полноэкранный просмотр) -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр изображения">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">×</button>
+      <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Предыдущее фото">‹</button>
+      <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Следующее фото">›</button>
+      <img class="lightbox-img" id="lightboxImg" src="" alt="Полноэкранное изображение">
+      <div class="lightbox-zoom">
+        <button id="zoomOut" aria-label="Уменьшить">−</button>
+        <button id="zoomReset" aria-label="Сбросить масштаб">⟲</button>
+        <button id="zoomIn" aria-label="Увеличить">+</button>
+      </div>
+      <div class="lightbox-counter" id="lightboxCounter">1 / 4</div>
+    </div>
+  </div>
 
   <section class="section dress-section" aria-labelledby="dressTitle">
     <p class="section-kicker">НЕБОЛЬШАЯ ПРОСЬБА</p>
@@ -126,6 +231,108 @@
   <svg viewBox="0 0 200 160"><path d="M100 70C70 20 15 25 28 62c10 28 50 18 72 8zM100 70c30-50 85-45 72-8-10 28-50 18-72 8z"/><path d="M96 74L62 148l18-9 10 17 14-78zM104 74l34 74-18-9-10 17-14-78z"/><circle cx="100" cy="70" r="13"/></svg>
 </div>
 <div id="wine" class="fx" aria-hidden="true"><div class="liquid"></div></div>
+
+<script>
+(() => {
+  const galleryItems = document.querySelectorAll('.gallery-item');
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxClose = document.getElementById('lightboxClose');
+  const lightboxPrev = document.getElementById('lightboxPrev');
+  const lightboxNext = document.getElementById('lightboxNext');
+  const zoomIn = document.getElementById('zoomIn');
+  const zoomOut = document.getElementById('zoomOut');
+  const zoomReset = document.getElementById('zoomReset');
+  const lightboxCounter = document.getElementById('lightboxCounter');
+
+  let currentIndex = 0;
+  let currentZoom = 1;
+  const images = Array.from(galleryItems).map(item => item.querySelector('img').src);
+  const alts = Array.from(galleryItems).map(item => item.querySelector('img').alt);
+
+  function openLightbox(index) {
+    currentIndex = index;
+    currentZoom = 1;
+    updateLightbox();
+    lightbox.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function updateLightbox() {
+    lightboxImg.src = images[currentIndex];
+    lightboxImg.alt = alts[currentIndex];
+    lightboxCounter.textContent = `${currentIndex + 1} / ${images.length}`;
+    lightboxImg.style.transform = `scale(${currentZoom})`;
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('active');
+    document.body.style.overflow = '';
+    currentZoom = 1;
+    lightboxImg.style.transform = `scale(1)`;
+  }
+
+  galleryItems.forEach((item, index) => {
+    item.addEventListener('click', () => openLightbox(index));
+  });
+
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  lightboxPrev.addEventListener('click', (e) => {
+    e.stopPropagation();
+    currentIndex = (currentIndex - 1 + images.length) % images.length;
+    updateLightbox();
+  });
+
+  lightboxNext.addEventListener('click', (e) => {
+    e.stopPropagation();
+    currentIndex = (currentIndex + 1) % images.length;
+    updateLightbox();
+  });
+
+  zoomIn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    currentZoom = Math.min(currentZoom + 0.25, 3);
+    lightboxImg.style.transform = `scale(${currentZoom})`;
+  });
+
+  zoomOut.addEventListener('click', (e) => {
+    e.stopPropagation();
+    currentZoom = Math.max(currentZoom - 0.25, 0.5);
+    lightboxImg.style.transform = `scale(${currentZoom})`;
+  });
+
+  zoomReset.addEventListener('click', (e) => {
+    e.stopPropagation();
+    currentZoom = 1;
+    lightboxImg.style.transform = `scale(${currentZoom})`;
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox.classList.contains('active')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') lightboxPrev.click();
+    if (e.key === 'ArrowRight') lightboxNext.click();
+    if (e.key === '+' || e.key === '=') zoomIn.click();
+    if (e.key === '-') zoomOut.click();
+    if (e.key === '0') zoomReset.click();
+  });
+
+  lightboxImg.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    if (e.deltaY < 0) {
+      currentZoom = Math.min(currentZoom + 0.1, 3);
+    } else {
+      currentZoom = Math.max(currentZoom - 0.1, 0.5);
+    }
+    lightboxImg.style.transform = `scale(${currentZoom})`;
+  }, { passive: false });
+})();
+</script>
+
 <script src="app.js"></script>
 </body>
 </html>
